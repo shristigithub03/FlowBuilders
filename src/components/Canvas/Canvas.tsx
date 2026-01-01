@@ -1,13 +1,13 @@
-import React from 'react';
+import React, { useMemo } from 'react'; // ADD useMemo import
 import Node from '../Node/Node';
 import ConnectionLine from '../ConnectionLine/ConnectionLine';
-import { WorkflowNode, NodeType } from '../../types';  // Added NodeType import
+import { WorkflowNode, NodeType } from '../../types';
 import './Canvas.css';
 
 interface CanvasProps {
   nodes: Record<string, WorkflowNode>;
   rootId: string;
-  onAddNode: (parentId: string, type: NodeType, branchName?: string) => void;  // Changed to NodeType
+  onAddNode: (parentId: string, type: NodeType, branchName?: string) => void;
   onDeleteNode: (nodeId: string) => void;
   onUpdateNode: (nodeId: string, updates: Partial<WorkflowNode>) => void;
 }
@@ -29,8 +29,33 @@ const Canvas: React.FC<CanvasProps> = ({
     }))
   );
 
+  // ADD THIS: Calculate canvas size based on node positions
+  const canvasSize = useMemo(() => {
+    let maxX = 1200; // Minimum width
+    let maxY = 800;  // Minimum height
+    
+    Object.values(nodes).forEach(node => {
+      // Check the farthest node positions
+      maxX = Math.max(maxX, node.position.x + 250);
+      maxY = Math.max(maxY, node.position.y + 200);
+    });
+    
+    // Add some padding
+    return { 
+      width: maxX + 100, 
+      height: maxY + 100 
+    };
+  }, [nodes]);
+
   return (
-    <div className="canvas">
+    // UPDATE THIS DIV: Add dynamic sizing
+    <div 
+      className="canvas" 
+      style={{
+        minWidth: `${canvasSize.width}px`,
+        minHeight: `${canvasSize.height}px`
+      }}
+    >
       {/* Background grid */}
       <div className="canvas-grid" />
 

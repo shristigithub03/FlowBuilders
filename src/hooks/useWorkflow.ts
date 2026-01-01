@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect } from 'react';
 import { WorkflowState, WorkflowNode, NodeType } from '../types';
-import { generateNodeId, calculateNodePosition } from '../utils/nodeHelpers';
+import { generateNodeId, findNonOverlappingPosition } from '../utils/nodeHelpers';
 import { saveToHistory, getFromHistory } from '../utils/historyHelpers';
 
 const createInitialWorkflow = (): WorkflowState => {
@@ -8,7 +8,7 @@ const createInitialWorkflow = (): WorkflowState => {
     id: 'start-1',
     type: 'START',
     label: 'Start Workflow',
-    position: { x: 50, y: 200 },
+    position: { x: 25, y: 45 },
     children: [],
     data: {}
   };
@@ -37,12 +37,14 @@ export const useWorkflow = () => {
 
       const newNodeId = generateNodeId(type);
       
-      // Calculate position for new node
+      // Calculate position for new node with overlap prevention
       const siblings = parent.children.map(id => prev.nodes[id]);
-      const newPosition = calculateNodePosition(
+      const siblingPositions = siblings.map(sib => sib.position);
+      const newPosition = findNonOverlappingPosition(
         parent.position,
         parent.type,
-        siblings.length
+        siblings.length,
+        siblingPositions
       );
 
       const newNode: WorkflowNode = {
@@ -174,7 +176,6 @@ export const useWorkflow = () => {
       const { workflow: prevWorkflow, index } = getFromHistory(history, historyIndex - 1);
       setWorkflow(prevWorkflow);
       setHistoryIndex(index);
-      console.log('Undo performed, history index:', index);
     }
   }, [history, historyIndex]);
 
@@ -183,7 +184,6 @@ export const useWorkflow = () => {
       const { workflow: nextWorkflow, index } = getFromHistory(history, historyIndex + 1);
       setWorkflow(nextWorkflow);
       setHistoryIndex(index);
-      console.log('Redo performed, history index:', index);
     }
   }, [history, historyIndex]);
 
@@ -196,41 +196,25 @@ export const useWorkflow = () => {
     alert('Workflow saved to console! Check Developer Tools.');
   }, [workflow]);
 
-  // Keyboard shortcuts - IMPROVED VERSION
+  // Keyboard shortcuts
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      // Debug: Log all key presses
-      // console.log('Key:', e.key, 'Ctrl:', e.ctrlKey, 'Shift:', e.shiftKey, 'Meta:', e.metaKey);
-      
       if (e.ctrlKey || e.metaKey) {
-        e.preventDefault(); // Prevent browser defaults
-        
-        const key = e.key.toLowerCase();
-        
-        if (key === 'z') {
-          if (e.shiftKey) {
-            console.log('Ctrl+Shift+Z pressed - Redo');
-            redo();
-          } else {
-            console.log('Ctrl+Z pressed - Undo');
-            undo();
-          }
-        } else if (key === 'y') {
-          console.log('Ctrl+Y pressed - Redo');
+        if (e.key === 'z' && !e.shiftKey) {
+          e.preventDefault();
+          undo();
+        } else if (e.key === 'y' || (e.key === 'z' && e.shiftKey)) {
+          e.preventDefault();
           redo();
-        } else if (key === 's') {
-          console.log('Ctrl+S pressed - Save');
+        } else if (e.key === 's') {
+          e.preventDefault();
           saveWorkflow();
         }
       }
     };
 
-    // Add event listener with capture to ensure it fires
-    window.addEventListener('keydown', handleKeyDown, true);
-    
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown, true);
-    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
   }, [undo, redo, saveWorkflow]);
 
   return {
