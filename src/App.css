@@ -1,0 +1,93 @@
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.app-header {
+  text-align: center;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.app-header h1 {
+  font-size: 2.5rem;
+  color: white;
+  margin-bottom: 0.5rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.app-subtitle {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.1rem;
+  font-weight: 300;
+}
+
+.instructions-panel {
+  background: white;
+  margin: 1rem auto;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  max-width: 800px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.instructions-panel h3 {
+  color: #4a5568;
+  margin-bottom: 0.5rem;
+}
+
+.instructions-panel ul {
+  list-style: none;
+  padding: 0;
+}
+
+.instructions-panel li {
+  color: #718096;
+  margin: 0.3rem 0;
+  display: flex;
+  align-items: center;
+}
+
+.icon-plus, .icon-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin: 0 0.3rem;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.icon-plus {
+  background: #48bb78;
+  color: white;
+}
+
+.icon-delete {
+  background: #f56565;
+  color: white;
+}
+
+.canvas-wrapper {
+  flex: 1;
+  margin: 1rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  position: relative;
+}
+
+.app-footer {
+  text-align: center;
+  padding: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(0, 0, 0, 0.2);
+  font-size: 0.9rem;
+}

@@ -1,0 +1,187 @@
+.node {
+  position: absolute;
+  width: 180px;
+  min-height: 80px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s ease;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+}
+
+.node:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+}
+
+.node-start {
+  background: linear-gradient(135deg, #10b981, #059669);
+  border: 2px solid #059669;
+}
+
+.node-action {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  border: 2px solid #2563eb;
+}
+
+.node-branch {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  border: 2px solid #d97706;
+}
+
+.node-end {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  border: 2px solid #dc2626;
+}
+
+.node-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.node-type {
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.node-delete-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.node-delete-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.node-content {
+  padding: 12px;
+  flex: 1;
+}
+
+.node-label {
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  text-align: center;
+  word-break: break-word;
+  cursor: text;
+}
+
+.node-input {
+  width: 100%;
+  padding: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #1a202c;
+  font-size: 0.9rem;
+  text-align: center;
+  outline: none;
+}
+
+.node-input:focus {
+  border-color: white;
+}
+
+.node-branch-indicator {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  background: white;
+  color: #4a5568;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.node-actions {
+  position: absolute;
+  right: -12px;
+  bottom: -12px;
+}
+
+.node-add-btn {
+  background: white;
+  border: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: #3b82f6;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s;
+}
+
+.node-add-btn:hover {
+  transform: scale(1.1);
+  background: #3b82f6;
+  color: white;
+}
+
+.node-menu {
+  position: absolute;
+  bottom: 30px;
+  right: 0;
+  background: white;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 120px;
+  z-index: 100;
+}
+
+.node-menu button {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  background: none;
+  color: #4a5568;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.node-menu button:hover {
+  background: #f7fafc;
+}
+
+.node-connection-point {
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid #94a3b8;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
